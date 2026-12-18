@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CodeArena</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            CodeArena<span class="brand-dot">.</span>
+        </a>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-button" type="button"
+                    aria-label="Switch to light theme">
+                <span id="theme-icon">☀</span>
+            </button>
+            <a class="button button-ghost" href="{{ url_for('login') }}">Log in</a>
+            <a class="button button-primary" href="{{ url_for('register') }}">Get started</a>
+        </div>
+    </header>
+
+    <main class="section">
+        <div class="feature-card" style="max-width:480px;margin:auto">
+            <h1>Welcome back</h1>
+            <p>Log in to continue your coding journey.</p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <p role="alert">{{ message }}</p>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+                <label for="email">Email address</label>
+                <input id="email" type="email" name="email"
+                       autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password"
+                       autocomplete="current-password" required>
+
+                <p style="text-align:right;margin:8px 0 0">
+                    <a href="{{ url_for('forgot_password') }}">Forgot password?</a>
+                </p>
+
+                <button class="button button-primary"
+                        style="width:100%;margin-top:20px"
+                        type="submit">Log in</button>
+            </form>
+
+            <p>New to CodeArena? <a href="{{ url_for('register') }}">Create an account</a></p>
+        </div>
+    </main>
+</body>
+</html>

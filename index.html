@@ -1,0 +1,194 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+          content="CodeArena — practice coding, solve challenges and track your progress.">
+    <title>CodeArena | Level Up Your Coding</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+
+<body>
+    <header class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">&lt;/&gt;</span>
+            CodeArena<span class="brand-dot">.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#languages">Languages</a>
+            <a href="#practice">Practice</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="theme-toggle" class="icon-button"
+                    type="button" aria-label="Switch to light theme">
+                <span id="theme-icon">☀</span>
+            </button>
+            <a class="button button-ghost" href="{{ url_for('login') }}">Log in</a>
+            <a class="button button-primary" href="{{ url_for('register') }}">Get started</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <div class="eyebrow">
+                    <span class="status-dot"></span>
+                    YOUR NEXT CODING CHALLENGE STARTS HERE
+                </div>
+
+                <h1>Think in code.<br>
+                    <span class="gradient-text">Build your future.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Sharpen your programming skills with coding challenges,
+                    real-time evaluation and a community built for learners
+                    who want to get better every day.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#practice" class="button button-primary button-large">
+                        Explore problems <span>→</span>
+                    </a>
+                    <a href="#features" class="button button-ghost button-large">
+                        Discover features
+                    </a>
+                </div>
+
+                <div class="hero-proof">
+                    <div class="avatar-stack">
+                        <span>A</span><span>C</span><span>P</span>
+                    </div>
+                    <p><strong>Learn by doing.</strong><br>
+                       Progress one problem at a time.</p>
+                </div>
+            </div>
+
+            <div class="code-card">
+                <div class="editor-top">
+                    <div class="window-dots">
+                        <i></i><i></i><i></i>
+                    </div>
+                    <span>two_sum.py</span>
+                    <span class="language-label">Python 3</span>
+                </div>
+
+                <div class="code-content">
+                    <div><span class="line-number">1</span>
+                        <span class="keyword">def</span>
+                        <span class="function">two_sum</span>(nums, target):</div>
+                    <div><span class="line-number">2</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;seen = {}</div>
+                    <div><span class="line-number">3</span>&nbsp;</div>
+                    <div><span class="line-number">4</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">for</span>
+                        i, num <span class="keyword">in</span>
+                        <span class="function">enumerate</span>(nums):</div>
+                    <div><span class="line-number">5</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;need =
+                        target - num</div>
+                    <div><span class="line-number">6</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span class="keyword">if</span> need <span class="keyword">in</span> seen:</div>
+                    <div><span class="line-number">7</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <span class="keyword">return</span> [seen[need], i]</div>
+                    <div><span class="line-number">8</span>
+                        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;seen[num] = i</div>
+                    <div><span class="line-number">9</span>&nbsp;</div>
+                    <div><span class="line-number">10</span>
+                        <span class="comment"># Keep learning. Keep solving.</span></div>
+                </div>
+
+                <div class="editor-result">
+                    <span class="result-check">✓</span>
+                    <div><strong>Ready to execute</strong>
+                        <p>Your next accepted solution starts here.</p>
+                    </div>
+                    <span class="result-tag">PYTHON</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-strip">
+            <div><strong>5+</strong><span>Planned categories</span></div>
+            <div><strong>3</strong><span>Difficulty levels</span></div>
+            <div><strong>500</strong><span>Target starter problems</span></div>
+            <div><strong>1</strong><span>Goal: improve every day</span></div>
+        </section>
+
+        <section id="features" class="section">
+            <div class="section-heading">
+                <span class="section-kicker">WHY CODEARENA</span>
+                <h2>Everything you need to <span class="gradient-text">
+                    level up.</span></h2>
+                <p>A focused environment for learning, practicing and measuring progress.</p>
+            </div>
+
+            <div class="feature-grid">
+                <article class="feature-card">
+                    <div class="feature-icon purple">⌘</div>
+                    <h3>Practice with purpose</h3>
+                    <p>Work through structured problems from fundamentals to advanced algorithms.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon green">✓</div>
+                    <h3>Instant evaluation</h3>
+                    <p>Check your solutions against test cases through a secure code judge.</p>
+                </article>
+
+                <article class="feature-card">
+                    <div class="feature-icon orange">↗</div>
+                    <h3>Track your growth</h3>
+                    <p>Build a record of accepted submissions, scores and completed challenges.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="languages" class="section language-section">
+            <div class="section-heading">
+                <span class="section-kicker">YOUR TOOLKIT</span>
+                <h2>One arena. <span class="gradient-text">Many languages.</span></h2>
+                <p>Start with a language you know. Explore another when you are ready.</p>
+            </div>
+
+            <div class="language-grid">
+                <article class="language-card"><span class="lang-symbol c">C</span><div><h3>C</h3><p>Foundations & memory</p></div></article>
+                <article class="language-card"><span class="lang-symbol cpp">C++</span><div><h3>C++</h3><p>STL & problem solving</p></div></article>
+                <article class="language-card"><span class="lang-symbol py">Py</span><div><h3>Python</h3><p>Readable & versatile</p></div></article>
+                <article class="language-card"><span class="lang-symbol java">J</span><div><h3>Java</h3><p>OOP & collections</p></div></article>
+                <article class="language-card"><span class="lang-symbol dsa">⌘</span><div><h3>DSA</h3><p>Algorithms & structures</p></div></article>
+            </div>
+        </section>
+
+        <section id="practice" class="cta-section">
+            <span class="section-kicker">YOUR JOURNEY STARTS HERE</span>
+            <h2>Small steps. <span class="gradient-text">Stronger skills.</span></h2>
+            <p>The practice workspace and account system are coming in the next development phases.</p>
+            <a href="#languages" class="button button-primary button-large">
+                Explore learning paths →
+            </a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <a href="/" class="brand"><span class="brand-icon">&lt;/&gt;</span>
+            CodeArena<span class="brand-dot">.</span></a>
+        <p>Built for curious minds and persistent problem solvers.</p>
+        <span class="db-status">
+            <span class="status-dot {{ 'online' if database_connected else 'offline' }}"></span>
+            Database {{ 'connected' if database_connected else 'not connected' }}
+        </span>
+        <p class="copyright">© 2026 CodeArena · Learning through problem solving.</p>
+    </footer>
+</body>
+</html>

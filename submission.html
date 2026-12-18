@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Submissions - CodeArena</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-container">
+        <h1>My Submissions</h1>
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Problem</th>
+                    <th>Language</th>
+                    <th>Status</th>
+                    <th>Score</th>
+                    <th>Execution Time (ms)</th>
+                    <th>Submitted At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in submissions %}
+                <tr>
+                    <td>{{ s.title }}</td>
+                    <td>{{ s.language }}</td>
+                    <td>{{ s.status }}</td>
+                    <td>{{ s.score }}</td>
+                    <td>{{ s.execution_time_ms }}</td>
+                    <td>{{ s.submitted_at }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6">No submissions yet.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+</body>
+</html>

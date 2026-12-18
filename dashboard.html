@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CodeArena</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+<div class="dashboard-container">
+    <nav class="dashboard-nav">
+        <a href="{{ url_for('home') }}" class="brand-link">
+            <strong>⚡ CodeArena</strong>
+        </a>
+
+        <div class="dashboard-links">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('problems') }}">Coding Problems</a>
+            <a href="{{ url_for('submission_history') }}">My Submissions</a>
+            <a href="{{ url_for('leaderboard') }}">Leaderboard</a>
+            <span class="user-greeting">Hi, {{ user_name }}!</span>
+
+            <form method="POST" action="{{ url_for('logout') }}" class="logout-form">
+                <button type="submit" class="dashboard-button">
+                    Logout
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <p role="status" class="dashboard-flash">{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="welcome-section">
+        <h1>Welcome back, {{ user_name }}! 👋</h1>
+        <p>Keep practising. Every problem you solve makes you better.</p>
+        <a href="#progress" class="dashboard-button">
+            View My Progress
+        </a>
+        <a href="{{ url_for('problems') }}" class="dashboard-button">
+            Start Solving Problems →
+        </a>
+    </section>
+
+    <section class="stats-grid">
+        <article class="dashboard-card stat-card stat-card--solved">
+            <h3>Problems Solved</h3>
+            <div class="stat-number">
+                {{ stats.problems_solved }}
+            </div>
+            <p class="muted">Out of {{ total_problems }} problems</p>
+        </article>
+
+        <article class="dashboard-card stat-card stat-card--submissions">
+            <h3>Total Submissions</h3>
+            <div class="stat-number">
+                {{ stats.total_submissions }}
+            </div>
+            <p class="muted">
+                {{ stats.accepted_submissions }} accepted submissions
+            </p>
+        </article>
+
+        <article class="dashboard-card stat-card stat-card--score">
+            <h3>Total Score</h3>
+            <div class="stat-number">{{ stats.total_score }}</div>
+            <p class="muted">Best score per attempted problem</p>
+        </article>
+    </section>
+
+    <section class="dashboard-card" id="progress">
+        <h2>My Progress</h2>
+        <p class="muted">Unique problems solved by difficulty</p>
+
+        {% for level in ["Easy", "Medium", "Hard"] %}
+            {% set percentage = (difficulty_stats[level] * 100 // difficulty_totals[level]) if difficulty_totals[level] else 0 %}
+            <div class="progress-row">
+                <div>
+                    <strong>{{ level }}</strong>
+                    <span class="progress-count">
+                        {{ difficulty_stats[level] }} /
+                        {{ difficulty_totals[level] }} solved · {{ percentage }}%
+                    </span>
+                </div>
+
+                <div class="progress-track"
+                role="progressbar"
+                aria-label="{{ level }} problems solved"
+                aria-valuemin="0"
+                aria-valuemax="{{ difficulty_totals[level] or 1 }}"
+                aria-valuenow="{{ difficulty_stats[level] }}">
+                    <div class="progress-fill"
+                     style="width: {{ percentage }}%;">
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </section>
+
+    <section class="dashboard-card recent-submissions" id="submissions">
+        <h2>Recent Submissions</h2>
+
+        {% if recent_submissions %}
+            <div class="table-wrapper">
+                <table class="submissions-table">
+                    <thead>
+                        <tr>
+                            <th>Problem</th>
+                            <th>Language</th>
+                            <th>Status</th>
+                            <th>Score</th>
+                            <th>Submitted At</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in recent_submissions %}
+                            <tr>
+                                <td>{{ item.problem_title }}</td>
+                                <td>{{ item.language }}</td>
+                                <td>
+                                    <span class="submission-status submission-status--{{ item.status|lower|replace(' ', '-') }}">
+                                        {{ item.status }}
+                                    </span>
+                                </td>
+                                <td>{{ item.score }}</td>
+                                <td>{{ item.submitted_at }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="muted">
+                You haven't submitted any solutions yet.
+                Your submissions will appear here.
+            </p>
+        {% endif %}
+    </section>
+
+    <footer class="dashboard-footer">
+        <p class="muted">Keep learning. Keep coding. Keep growing. ⚡</p>
+    </footer>
+
+</div>
+</body>
+</html>

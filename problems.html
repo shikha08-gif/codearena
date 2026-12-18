@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coding Problems | CodeArena</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+<main class="problems-container">
+
+    <header class="problems-header">
+        <div>
+            <h1>⚡ Coding Problems</h1>
+            <p class="muted">Practise, improve, and challenge yourself.</p>
+        </div>
+
+        <a class="problems-back-link" href="{{ url_for('dashboard') }}">← Dashboard</a>
+    </header>
+
+    <form method="GET" action="{{ url_for('problems') }}"
+          class="filter-form">
+
+        <input
+            type="search"
+            name="search"
+            placeholder="Search problem titles..."
+            value="{{ search }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+            {% for item in ["C", "C++", "Python", "Java", "DSA"] %}
+                <option value="{{ item }}"
+                    {% if selected_category == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <select name="difficulty">
+            <option value="">All Difficulties</option>
+            {% for item in ["Easy", "Medium", "Hard"] %}
+                <option value="{{ item }}"
+                    {% if selected_difficulty == item %}selected{% endif %}>
+                    {{ item }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="problem-button">Filter</button>
+        <a href="{{ url_for('problems') }}" class="problem-button problem-button--secondary">
+            Clear
+        </a>
+    </form>
+
+    <p class="problem-count">
+        <strong>{{ problems|length }}</strong>
+        problem(s) found
+    </p>
+
+    {% if problems %}
+        <section class="problem-list">
+            {% for problem in problems %}
+                <article class="problem-card">
+                    <h2>{{ problem.title }}</h2>
+
+                    <div class="problem-meta">
+                        <span class="problem-tag problem-tag--category">
+                            {{ problem.category }}
+                        </span>
+
+                        <span class="problem-tag problem-tag--{{ problem.difficulty|lower }}">
+                            {{ problem.difficulty }}
+                        </span>
+
+                        <span class="problem-tag problem-tag--points">
+                            {{ problem.points }} points
+                        </span>
+                    </div>
+
+                    <p class="muted">
+                        Problem ID: {{ problem.id }}
+                    </p>
+
+                    <a class="problem-button"
+                       href="{{ url_for('problem_detail', slug=problem.slug) }}">
+                        Solve Problem →
+                    </a>
+                </article>
+            {% endfor %}
+        </section>
+    {% else %}
+        <section class="problem-card problems-empty">
+            <h2>No problems found</h2>
+            <p class="muted">
+                Try another search term or clear your filters.
+                If this is a new project, you may need to add problems to MySQL first.
+            </p>
+        </section>
+    {% endif %}
+
+</main>
+</body>
+</html>

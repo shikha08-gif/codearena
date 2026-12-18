@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ problem.title }} | CodeArena</title>
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.52.2/min/vs/loader.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+
+</head>
+
+<body>
+<main class="detail-container">
+
+    <a class="back-link" href="{{ url_for('problems') }}">
+        ← Back to Problems
+    </a>
+
+    <section class="detail-card">
+        <h1>{{ problem.title }}</h1>
+
+        <span class="detail-tag">{{ problem.category }}</span>
+        <span class="detail-tag problem-tag--{{ problem.difficulty|lower }}">{{ problem.difficulty }}</span>
+        <span class="detail-tag">{{ problem.points }} points</span>
+
+        <h2>Problem Statement</h2>
+        <div class="problem-text">{{ problem.statement or "Problem statement not added yet." }}</div>
+
+        <h2>Input Format</h2>
+        <div class="problem-text">{{ problem.input_format or "Input format not added yet." }}</div>
+
+        <h2>Output Format</h2>
+        <div class="problem-text">{{ problem.output_format or "Output format not added yet." }}</div>
+
+        <h2>Constraints</h2>
+        <div class="problem-text">{{ problem.constraints_text or "No constraints provided." }}</div>
+
+        <hr>
+
+        <p><strong>Time limit:</strong> {{ problem.time_limit_ms }} ms</p>
+        <p><strong>Memory limit:</strong> {{ problem.memory_limit_mb }} MB</p>
+
+        <p><em>Write your solution below and use Run Code to test it.</em></p>
+    </section>
+
+<section class="coding-workspace"
+ data-problem-id="{{ problem.id }}"
+ data-run-url="{{ url_for('run_code') }}"
+ data-submit-url="{{ url_for('submit_code') }}">
+    <h2>⚡ CodeArena Workspace</h2>
+
+    <div class="workspace-toolbar">
+        <label for="language">Language:</label>
+
+        <select id="language">
+            <option value="python">Python</option>
+            <option value="c">C</option>
+            <option value="cpp">C++</option>
+            <option value="java">Java</option>
+        </select>
+
+        <span id="timer">30:00</span>
+        <button type="button" class="workspace-button workspace-button--secondary" onclick="startTimer()">Start Timer</button>
+        <button type="button" class="workspace-button workspace-button--secondary" onclick="stopTimer()">Stop Timer</button>
+        <button type="button" class="workspace-button workspace-button--secondary" onclick="resetTimer()">Reset</button>
+    </div>
+
+    <p>Write your solution:</p>
+    <div id="monaco-editor" aria-label="Write your solution"></div>
+
+    <div class="workspace-actions">
+        <div class="program-input-field">
+            <label for="program-input">Program Input (stdin)</label>
+            <textarea id="program-input"
+                placeholder="Enter input for your program..."
+                rows="3"></textarea>
+        </div>
+        <button type="button" class="workspace-button workspace-button--run"
+                id="run-code-button" onclick="checkRunStatus()">▶ Run Code</button>
+        <button type="button" id="submit-code-button"
+                class="workspace-button workspace-button--submit"
+                onclick="checkSubmitStatus()">✓ Submit Code</button>
+    </div>
+
+    <pre id="execution-result" role="status" aria-live="polite">
+        Your output and submission status will appear here.
+    </pre>
+    <p><a href="{{ url_for('dashboard') }}">Return to Dashboard</a></p>
+</section>
+
+</main>
+</body>
+</html>
